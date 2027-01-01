@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<h1>Projects</h1>
+<p class="lead">A few things I have designed and built.</p>
+
+<div class="grid">
+    {% for project in project_list %}
+        <article class="card">
+            <h2>{{ project.title }}</h2>
+            <p>{{ project.description }}</p>
+            <p class="tech">{{ project.tech }}</p>
+        </article>
+    {% empty %}
+        <p>No projects available right now.</p>
+    {% endfor %}
+</div>
+{% endblock %}

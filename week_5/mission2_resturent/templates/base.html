@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}নবাব কিচেন{% endblock %} | নবাব কিচেন</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap">
+            <a href="{% url 'home' %}" class="logo">নবাব কিচেন</a>
+            <nav aria-label="Primary">
+                <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>হোম</a>
+                <a href="{% url 'menu' %}" {% if request.resolver_match.url_name == 'menu' %}aria-current="page"{% endif %}>মেনু</a>
+                <a href="{% url 'contact' %}" {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}>যোগাযোগ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>নবাব কিচেন · বাড়ি ১২, রোড ৫, ধানমন্ডি, ঢাকা · ফোন: ০১৭০০-০০০০০০</p>
+            <p>প্রতিদিন দুপুর ১২টা থেকে রাত ১১টা</p>
+        </div>
+    </footer>
+</body>
+</html>

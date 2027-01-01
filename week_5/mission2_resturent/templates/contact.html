@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}যোগাযোগ{% endblock %}
+
+{% block content %}
+<h1 style="margin-top: 2rem;">যোগাযোগ করুন</h1>
+
+<div class="contact" style="margin-top: 1.5rem;">
+    <div class="panel">
+        <h2>আমাদের ঠিকানা ও সময়</h2>
+        <address style="margin-top: 1rem; line-height: 2;">
+            <p><strong>ঠিকানা:</strong> {{ address }}</p>
+            <p><strong>ফোন:</strong> <a href="tel:{{ phone }}">{{ phone }}</a></p>
+            <p><strong>খোলার সময়:</strong> {{ hours }}</p>
+        </address>
+        <div class="actions">
+            <a href="tel:{{ phone }}" class="btn">কল করুন</a>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>আমাদের বার্তা পাঠান</h2>
+        <form action="#" method="post">
+            {% csrf_token %}
+            <label for="name">নাম</label>
+            <input type="text" id="name" name="name" placeholder="আপনার নাম লিখুন">
+            
+            <label for="phone">ফোন নম্বর</label>
+            <input type="tel" id="phone" name="phone" placeholder="০১XXX-XXXXXX">
+            
+            <label for="message">বার্তা</label>
+            <textarea id="message" name="message" rows="3" placeholder="আপনার মতামত বা অর্ডার সম্পর্কে লিখুন"></textarea>
+            
+            <button type="submit" class="btn">বার্তা পাঠান</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

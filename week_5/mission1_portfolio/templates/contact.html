@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<h1>Contact</h1>
+<p class="lead">Have a project or a role in mind? Get in touch.</p>
+
+<address class="contact">
+    <p>
+        <span>Email</span>
+        <a href="mailto:{{ email }}">{{ email }}</a>
+    </p>
+    <p>
+        <span>GitHub</span>
+        <a href="{{ github }}" target="_blank" rel="noopener noreferrer">{{ github }}</a>
+    </p>
+</address>
+{% endblock %}

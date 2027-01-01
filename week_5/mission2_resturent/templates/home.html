@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}হোম{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <h1>নবাবি স্বাদ, আপনার টেবিলে</h1>
+        <p style="margin-top: 1rem; color: var(--stone); font-size: 1.2rem;">
+            দমে রান্না বিরিয়ানি আর কয়লায় ঝলসানো কাবাব। আজ সব খাবারে চলছে ১০% বিশেষ ছাড়!
+        </p>
+        <div class="actions">
+            <a href="{% url 'menu' %}" class="btn">মেনু দেখুন</a>
+            <a href="{% url 'contact' %}" class="btn btn-outline">যোগাযোগ করুন</a>
+        </div>
+    </div>
+    <div class="photo" aria-hidden="true">🍛</div>
+</section>
+
+<section style="margin-top: 3rem;">
+    <h2>আমাদের রান্নাঘর</h2>
+    <p style="color: var(--stone);">
+        প্রতিদিনের টাটকা উপকরণ, নিজেদের বাটা মসলা আর ধীর আঁচের রান্না।
+    </p>
+</section>
+{% endblock %}

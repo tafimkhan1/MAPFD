@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}মেনু{% endblock %}
+
+{% block content %}
+<h1 style="margin-top: 2rem;">আজকের মেনু</h1>
+
+<!-- মেনুর উপরে সারাংশ (views.py থেকে আসবে) -->
+<dl class="summary">
+    <div>
+        <dt>মোট পদ</dt>
+        <dd>{{ total_items }}</dd>
+    </div>
+    <div>
+        <dt>পাওয়া যাচ্ছে</dt>
+        <dd>{{ available_items }}</dd>
+    </div>
+    <div>
+        <dt>আজ শেষ</dt>
+        <dd>{{ sold_out_items }}</dd>
+    </div>
+    <div>
+        <dt>সর্বনিম্ন দাম</dt>
+        <dd>৳{{ lowest_price }}</dd>
+    </div>
+</dl>
+
+<!-- সব খাবার কার্ড আকারে -->
+<section style="margin-top: 2.5rem;">
+    <div class="grid">
+        {% for item in menu_items %}
+            <article class="card {% if not item.available %}is-sold-out{% endif %} {% if item.is_best_offer %}is-best-offer{% endif %}">
+                
+                {% if not item.available %}
+                    <span class="badge badge-sold-out">আজ শেষ</span>
+                {% elif item.is_best_offer %}
+                    <span class="badge badge-best-offer">সেরা অফার</span>
+                {% endif %}
+
+                <div class="photo" aria-hidden="true">{{ item.icon }}</div>
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.description }}</p>
+                
+                <p class="price">
+                    <del>৳{{ item.original_price }}</del>
+                    <ins>৳{{ item.offer_price }}</ins>
+                </p>
+            </article>
+        {% empty %}
+            <p>বর্তমানে কোনো খাবার তালিকাভুক্ত নেই।</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

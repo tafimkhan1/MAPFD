@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>{{ name }}</h1>
+    <p class="lead">{{ bio }}</p>
+    <a href="{% url 'projects' %}" class="button">View my projects</a>
+</section>
+
+<section>
+    <h2>Skills</h2>
+    <ul class="skills">
+        {% for skill in skills %}
+            <li>{{ skill }}</li>
+        {% empty %}
+            <li>No skills added yet.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}
